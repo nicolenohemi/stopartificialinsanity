@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Tweet embed overrides */
+.tweet-embed-wrapper {
+  max-width: 350px;
+  width: 100%;
+}
+
+.tweet-embed-wrapper .twitter-tweet {
+  margin: 0 !important;
+}
+
+/* Mobile: full-width tweets, clean overflow */
+@media (max-width: 767px) {
+  .timeline-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .tweet-embed-wrapper {
+    overflow: hidden;
+  }
+}
+
+.tweet-skeleton {
+  width: 100%;
+  max-width: 300px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Timeline card hover */
+.tweet-card {
+  transition: opacity 0.3s ease;
+}
+
+/* Subtle glow on the timeline dot on hover */
+.tweet-card:hover .ring-white\/5 {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
